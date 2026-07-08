@@ -13,6 +13,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="links" style={{ marginBottom: 24, justifyContent: "flex-start" }}>
         <Link href="/admin">總覽</Link>
         <Link href="/admin/appointments">預約</Link>
+        <Link href="/admin/calendar-view">預約行事曆</Link>
         <Link href="/admin/services">服務</Link>
         <Link href="/admin/locations">地點</Link>
         <Link href="/admin/availability">可預約時段</Link>

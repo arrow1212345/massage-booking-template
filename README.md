@@ -10,11 +10,13 @@
 
 - 按摩首頁、關於我頁、服務說明頁與服務地點頁
 - 線上預約流程：服務、地點、日期、時間與客戶資料
-- 基本後台：預約、服務、地點、可預約時間、Google Calendar、網站設定
+- 基本後台：預約、預約行事曆、服務、地點、可預約時間、Google Calendar、網站設定
 - 客戶中心：查看自己的預約紀錄
 - Email 通知基礎功能
 - LINE Login / Messaging API 的整合入口
 - Google Calendar OAuth：可連接日曆並在確認預約時建立事件
+- Demo sandbox：可寫入示範後台、外部服務模擬、每日資料重置
+- Static QA：檢查 demo 外部服務保護、Vercel build 與敏感檔案追蹤
 - Prisma schema 提供清楚的核心資料結構
 
 ### 快速開始
@@ -131,8 +133,19 @@ AI 應先詢問並確認這些內容：
 1. 建立 PostgreSQL 資料庫。
 2. 在 Vercel 設定所有 production 環境變數。
 3. 部署專案。
-4. 部署時執行 `npm run prisma:deploy`，或在可信任環境手動執行。
+4. Vercel build 會執行 `node scripts/vercel-build.mjs`；Production 才跑 `prisma migrate deploy`，Preview 只產生 Prisma Client 並建置網站。
 5. 進入 `/admin/login` 設定服務、地點、可預約時間與通知方式。
+
+### 測試與 QA
+
+```bash
+npm run lint
+npm run test:static
+npm run build
+npm run test:all
+```
+
+`test:static` 會檢查 demo sandbox 不會真送 Email / LINE / Google Calendar、Vercel build 使用環境感知腳本，以及 `.env`、`.vercel`、handoff、私人部署文件沒有被 Git 追蹤。
 
 ### 整合設定
 
@@ -187,11 +200,13 @@ Massage Booking Template is an open-source appointment website template built wi
 
 - Massage landing page, about page, service description page, and locations page
 - Online booking flow for service, location, date, time, and client details
-- Basic admin dashboard for appointments, services, locations, availability, Google Calendar, and site settings
+- Basic admin dashboard for appointments, appointment calendar, services, locations, availability, Google Calendar, and site settings
 - Client center for viewing appointment records
 - Basic Email notification support
 - LINE Login / Messaging API integration entry points
 - Google Calendar OAuth for connecting a calendar and creating events after appointment confirmation
+- Demo sandbox with writable admin access, mocked external services, and daily data reset
+- Static QA checks for demo safety, Vercel build behavior, and tracked secret files
 - Clear core Prisma schema for the booking system
 
 ### Quick Start
@@ -306,8 +321,19 @@ Keep real credentials in Vercel Environment Variables or another secret manager.
 1. Create a PostgreSQL database.
 2. Set all production environment variables in Vercel.
 3. Deploy the project.
-4. Run `npm run prisma:deploy` during deployment or from a trusted environment.
+4. Vercel build runs `node scripts/vercel-build.mjs`; Production runs `prisma migrate deploy`, while Preview only generates Prisma Client and builds the site.
 5. Visit `/admin/login` to configure services, locations, availability, and notification settings.
+
+### Tests and QA
+
+```bash
+npm run lint
+npm run test:static
+npm run build
+npm run test:all
+```
+
+`test:static` verifies that demo sandbox mode does not send real Email / LINE / Google Calendar requests, Vercel uses the environment-aware build script, and `.env`, `.vercel`, handoff, or private deployment files are not tracked by Git.
 
 ### Integrations
 

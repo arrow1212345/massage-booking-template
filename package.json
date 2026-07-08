@@ -7,6 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test:static": "node scripts/qa/static-invariants.mjs",
+    "test:all": "npm run lint && npm run test:static && npm run build",
+    "vercel:build": "node scripts/vercel-build.mjs",
     "prisma:generate": "prisma generate",
     "prisma:deploy": "prisma migrate deploy",
     "db:seed": "node prisma/seed.js"

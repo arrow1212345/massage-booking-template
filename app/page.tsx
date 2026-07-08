@@ -108,7 +108,7 @@ export default async function HomePage() {
           <div>
             <p className="eyebrow">Booking flow</p>
             <h2>把預約流程變得清楚</h2>
-            <p>模板保留最基本、最容易理解的預約流程。你可以再依實際營運加入付款、套票、折價券、評價或 LINE 對話預約。</p>
+            <p>模板保留最基本、最容易理解的預約流程。架站時可以依實際營運需求調整欄位、通知方式與後台管理內容。</p>
           </div>
           <div className="grid steps">
             {steps.map((step) => (

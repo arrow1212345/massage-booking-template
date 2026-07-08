@@ -157,6 +157,8 @@ model Appointment {
   service               Service                    @relation(fields: [serviceId], references: [id], onDelete: Restrict)
   location              Location                   @relation(fields: [locationId], references: [id], onDelete: Restrict)
   changeRequests        AppointmentChangeRequest[]
+  emailLogs             EmailLog[]
+  lineMessageLogs       LineMessageLog[]
   createdAt             DateTime                   @default(now()) @map("created_at")
   updatedAt             DateTime                   @updatedAt @map("updated_at")
 
@@ -200,23 +202,29 @@ model CalendarConnection {
 
 model EmailLog {
   id           String   @id @default(cuid())
+  appointmentId String? @map("appointment_id")
   toEmail      String   @map("to_email")
   subject      String
   status       String
   errorMessage String?  @map("error_message")
+  appointment  Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
   createdAt    DateTime @default(now()) @map("created_at")
 
+  @@index([appointmentId])
   @@map("email_logs")
 }
 
 model LineMessageLog {
   id           String                @id @default(cuid())
+  appointmentId String?              @map("appointment_id")
   eventType    NotificationEventType @map("event_type")
   status       LineMessageStatus
   lineUserId   String?               @map("line_user_id")
   errorMessage String?               @map("error_message")
+  appointment  Appointment?          @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
   createdAt    DateTime              @default(now()) @map("created_at")
 
+  @@index([appointmentId])
   @@map("line_message_logs")
 }
 

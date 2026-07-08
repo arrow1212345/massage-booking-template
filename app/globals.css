@@ -321,3 +321,35 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 input:disabled, select:disabled, textarea:disabled { opacity: .68; cursor: not-allowed; }
 
 .button.danger { background: #a93b32; }
+.compact-section { padding: 28px 0; }
+.appointment-card { display: grid; gap: 18px; }
+.appointment-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.appointment-details { display: grid; gap: 8px; }
+.appointment-details p { margin: 0; }
+.appointment-details strong { color: var(--ink); display: inline-block; min-width: 54px; margin-right: 8px; }
+.appointment-actions { display: grid; gap: 10px; }
+.inline-form { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.calendar-toolbar { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(140px, .5fr) auto; gap: 14px; align-items: end; margin-bottom: 24px; }
+.calendar-grid { display: grid; gap: 16px; }
+.calendar-grid.month { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.calendar-day { min-height: 180px; padding: 18px; }
+.calendar-day-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 12px; }
+.calendar-day-head h2 { font-size: 22px; margin: 0; }
+.calendar-events { display: grid; gap: 10px; }
+.calendar-event { border: 1px solid var(--line); border-left: 5px solid var(--brand); border-radius: 16px; background: #fff; padding: 12px; }
+.calendar-event p { margin: 2px 0 0; font-size: 14px; line-height: 1.5; }
+.calendar-event-time { color: var(--brand); font-weight: 900; }
+.calendar-event.confirmed { border-left-color: var(--sage); }
+.calendar-event.pending { border-left-color: var(--gold); }
+.calendar-event.cancelled { border-left-color: #a93b32; opacity: .72; }
+.calendar-event.reschedule { border-left-color: var(--rose); }
+.calendar-event.completed { border-left-color: #5c6f91; }
+.price-warning { border: 1px solid #efdba5; background: #fff8dd; color: #694b12; border-radius: 14px; padding: 10px 12px; }
+@media (max-width: 900px) {
+  .calendar-grid.month { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .calendar-toolbar { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .appointment-card-head, .inline-form { display: grid; grid-template-columns: 1fr; }
+  .calendar-grid.month { grid-template-columns: 1fr; }
+}

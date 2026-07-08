@@ -48,8 +48,8 @@ async function createAppointment(formData: FormData) {
     },
   });
 
-  await sendEmail(clientEmail, "已收到預約申請", `你的預約申請已收到。預約編號：${appointment.bookingNumber}`);
-  if (process.env.ADMIN_NOTIFICATION_EMAIL) await sendEmail(process.env.ADMIN_NOTIFICATION_EMAIL, "新的預約申請", `${clientName} 預約 ${service.name}，時間：${startsAt.toISOString()}`);
+  await sendEmail(clientEmail, "已收到預約申請", `你的預約申請已收到。預約編號：${appointment.bookingNumber}`, appointment.id);
+  if (process.env.ADMIN_NOTIFICATION_EMAIL) await sendEmail(process.env.ADMIN_NOTIFICATION_EMAIL, "新的預約申請", `${clientName} 預約 ${service.name}，時間：${startsAt.toISOString()}`, appointment.id);
   redirect(`/booking/success?booking=${appointment.bookingNumber}`);
 }
 

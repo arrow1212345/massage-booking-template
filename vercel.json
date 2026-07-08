@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run prisma:deploy && npm run prisma:generate && npm run build",
+  "buildCommand": "node scripts/vercel-build.mjs",
   "regions": ["hnd1"],
   "crons": [
     { "path": "/api/cron/demo-reset", "schedule": "0 20 * * *" }
