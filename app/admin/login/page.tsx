@@ -1,21 +1,32 @@
 import { redirect } from "next/navigation";
-import { setAdminSession } from "@/lib/auth";
+import { isDemoAdminEnabled, setAdminSession } from "@/lib/auth";
 
 async function login(formData: FormData) {
   "use server";
   const password = String(formData.get("password") || "");
   if (password && password === process.env.ADMIN_PASSWORD) {
-    await setAdminSession();
+    await setAdminSession("admin");
+    redirect("/admin");
+  }
+  if (isDemoAdminEnabled() && password && password === process.env.DEMO_ADMIN_PASSWORD) {
+    await setAdminSession("demo");
     redirect("/admin");
   }
   redirect("/admin/login?error=1");
 }
 
-export default function AdminLoginPage() {
+export default function AdminLoginPage({ searchParams }: { searchParams?: { error?: string } }) {
+  const demoEnabled = isDemoAdminEnabled();
   return (
     <main className="container" style={{ padding: "72px 0" }}>
       <div className="panel">
         <h1>後台登入</h1>
+        {searchParams?.error ? <div className="notice danger">密碼不正確，請重新輸入。</div> : null}
+        {demoEnabled ? (
+          <div className="notice" style={{ marginBottom: 16 }}>
+            這個示範站開放 demo 後台。請使用提供的 demo 密碼登入；登入後只能瀏覽，不能改動資料。
+          </div>
+        ) : null}
         <form action={login} className="form">
           <label>密碼<input name="password" type="password" required /></label>
           <button type="submit">登入</button>

@@ -31,6 +31,20 @@ npm run dev
 
 後台登入密碼請設定在 `.env.local` 的 `ADMIN_PASSWORD`。
 
+#### 示範站後台只讀模式
+
+如果你要架設公開 demo，建議使用「需要 demo 密碼 + 只讀後台」。這讓訪客可以看後台介面，但不能新增、修改、刪除、寄信或連接 Google Calendar。
+
+一般正式網站不需要開啟 demo mode。只有 demo 專案才設定：
+
+```env
+DEMO_ADMIN_ENABLED="true"
+DEMO_ADMIN_READ_ONLY="true"
+DEMO_ADMIN_PASSWORD="set-a-demo-password"
+```
+
+正式管理者仍使用 `ADMIN_PASSWORD` 登入；demo 訪客使用 `DEMO_ADMIN_PASSWORD` 登入。所有後台寫入動作都會在後端再次檢查，只靠前端停用按鈕是不夠的。
+
 ### 建議使用 Codex 或 Claude Code 架站
 
 如果你不熟悉程式，可以把這個 repo 交給 Codex 或 Claude Code 協助架設。建議先要求 AI 不要立刻修改程式，而是先完成一輪架站訪談，確認所有營運資訊後再開始設定。
@@ -83,6 +97,7 @@ AI 應先詢問並確認這些內容：
 - `GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET`、`GOOGLE_REDIRECT_URI`、`CALENDAR_ENCRYPTION_KEY`：Google Calendar 整合
 - `LINE_LOGIN_CHANNEL_ID`、`LINE_LOGIN_CHANNEL_SECRET`、`LINE_LOGIN_STATE_SECRET`、`LINE_MESSAGING_CHANNEL_SECRET`、`LINE_MESSAGING_CHANNEL_ACCESS_TOKEN`：LINE 整合
 - `CRON_SECRET`：排程任務驗證
+- `DEMO_ADMIN_ENABLED`、`DEMO_ADMIN_READ_ONLY`、`DEMO_ADMIN_PASSWORD`：公開示範站才需要，用於 demo 後台只讀展示
 
 正式金鑰請放在 Vercel Environment Variables 或其他 secret manager，不要提交 `.env` 檔案。
 
@@ -167,6 +182,20 @@ npm run dev
 Open http://localhost:3000.
 
 Set the admin login password in `.env.local` as `ADMIN_PASSWORD`.
+
+#### Read-only Demo Admin
+
+For a public demo site, use a password-protected read-only admin. Visitors can browse the admin dashboard, but they cannot create, update, delete, send Email, or connect Google Calendar.
+
+Normal production installs should leave demo mode disabled. Only the public demo project needs:
+
+```env
+DEMO_ADMIN_ENABLED="true"
+DEMO_ADMIN_READ_ONLY="true"
+DEMO_ADMIN_PASSWORD="set-a-demo-password"
+```
+
+The real owner still signs in with `ADMIN_PASSWORD`. Demo visitors sign in with `DEMO_ADMIN_PASSWORD`. Write protection is enforced on the server side, not only by disabled buttons in the UI.
 
 ### Recommended Setup With Codex or Claude Code
 

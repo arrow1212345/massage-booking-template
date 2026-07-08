@@ -314,3 +314,8 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 }
 .location-detail-block h3 { font-size: 20px; }
 .location-card .button { align-self: flex-start; margin-top: 18px; }
+
+.notice.danger { border-color: #e7b4ad; background: #fff0ee; color: #7d2d25; }
+.demo-banner { margin-bottom: 24px; border-color: #cbd8c2; background: #f2f7ed; color: #405236; }
+.disabled-link { opacity: .58; pointer-events: none; cursor: not-allowed; }
+input:disabled, select:disabled, textarea:disabled { opacity: .68; cursor: not-allowed; }

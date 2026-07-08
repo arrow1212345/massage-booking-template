@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { formatDateTime, formatMoney } from "@/lib/format";
 import { sendEmail } from "@/lib/email";
 import { createCalendarEvent } from "@/lib/calendar";
+import { assertAdminWritable, isCurrentAdminReadOnly } from "@/lib/auth";
 
 const statusLabels: Record<AppointmentStatus, string> = {
   PENDING: "待確認",
@@ -15,6 +16,7 @@ const statusLabels: Record<AppointmentStatus, string> = {
 
 async function updateStatus(formData: FormData) {
   "use server";
+  await assertAdminWritable();
   const id = String(formData.get("id"));
   const status = String(formData.get("status")) as AppointmentStatus;
   const appointment = await prisma.appointment.update({ where: { id }, data: { status }, include: { service: true } });
@@ -28,13 +30,15 @@ async function updateStatus(formData: FormData) {
 }
 
 export default async function AdminAppointmentsPage() {
+  const readOnly = await isCurrentAdminReadOnly();
   const appointments = await prisma.appointment.findMany({ include: { service: true, location: true }, orderBy: { startsAt: "desc" }, take: 100 });
   return (
     <>
       <h1>預約管理</h1>
+      {readOnly ? <div className="notice" style={{ marginBottom: 16 }}>示範後台只能瀏覽，不能更新預約狀態、寄信或寫入 Google Calendar。</div> : null}
       <table>
         <thead><tr><th>編號</th><th>客戶</th><th>服務</th><th>時間</th><th>狀態</th><th>操作</th></tr></thead>
-        <tbody>{appointments.map((a) => <tr key={a.id}><td>{a.bookingNumber}</td><td>{a.clientName}<br />{a.clientEmail}</td><td>{a.service.name}<br />{a.location.name}<br />{formatMoney(a.priceCents)}</td><td>{formatDateTime(a.startsAt)}</td><td>{statusLabels[a.status]}</td><td><form action={updateStatus} className="form"><input type="hidden" name="id" value={a.id} /><select name="status" defaultValue={a.status}>{Object.values(AppointmentStatus).map((status) => <option key={status} value={status}>{statusLabels[status]}</option>)}</select><button>更新</button></form></td></tr>)}</tbody>
+        <tbody>{appointments.map((a) => <tr key={a.id}><td>{a.bookingNumber}</td><td>{a.clientName}<br />{a.clientEmail}</td><td>{a.service.name}<br />{a.location.name}<br />{formatMoney(a.priceCents)}</td><td>{formatDateTime(a.startsAt)}</td><td>{statusLabels[a.status]}</td><td><form action={updateStatus} className="form"><input type="hidden" name="id" value={a.id} /><select name="status" defaultValue={a.status} disabled={readOnly}>{Object.values(AppointmentStatus).map((status) => <option key={status} value={status}>{statusLabels[status]}</option>)}</select><button disabled={readOnly}>更新</button></form></td></tr>)}</tbody>
       </table>
     </>
   );
