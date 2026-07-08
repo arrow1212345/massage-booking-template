@@ -21,22 +21,25 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="zh-Hant">
       <body>
         <header className="header">
-          <nav className="container nav">
-            <Link href="/" className="brand">{brand}</Link>
-            <div className="links">
-              <Link href="/about">關於我</Link>
-              <Link href="/services">服務項目</Link>
-              <Link href="/locations">服務地點</Link>
-              <Link href="/booking/massage-60">立即預約</Link>
-              <Link href="/client">客戶中心</Link>
-              <Link href="/admin">後台</Link>
+          <nav className="container nav" aria-label="主要導覽">
+            <Link href="/" className="brand" aria-label="回首頁">{brand}</Link>
+            <div className="nav-right">
+              <div className="links" aria-label="網站導覽">
+                <Link href="/about">關於我</Link>
+                <Link href="/services">服務</Link>
+                <Link href="/locations">地點</Link>
+                <Link href="/client">客戶中心</Link>
+              </div>
+              <Link className="nav-cta" href="/booking/massage-60">立即預約</Link>
+              <Link className="admin-link" href="/admin">示範後台</Link>
             </div>
           </nav>
         </header>
         {children}
         <footer className="footer">
-          <div className="container">
-            <p>此為 Massage Booking Template 示範站。正式上線前，請改成自己的品牌、網域、服務內容與第三方金鑰。</p>
+          <div className="container footer-inner">
+            <p>{brand} 線上預約系統</p>
+            <Link href="/admin">示範後台</Link>
           </div>
         </footer>
       </body>

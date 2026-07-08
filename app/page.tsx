@@ -3,9 +3,9 @@ import { prisma } from "@/lib/prisma";
 import { formatMoney } from "@/lib/format";
 
 const audiences = [
-  { title: "肩頸腰背緊繃", text: "讓客人快速理解哪些狀況適合預約，也方便你改成自己的服務定位。", icon: "舒" },
-  { title: "運動後恢復", text: "可放入運動按摩、筋膜放鬆、伸展或其他身體調整服務。", icon: "動" },
-  { title: "固定客戶管理", text: "客戶可線上送出預約，後台集中管理服務、地點與可預約時段。", icon: "約" },
+  { title: "肩頸腰背緊繃", text: "讓客人一眼看懂適合預約的狀況，也方便你換成自己的服務定位。", icon: "舒" },
+  { title: "疲勞與活動卡卡", text: "適合放入筋膜放鬆、伸展、運動按摩或其他身體調整服務。", icon: "鬆" },
+  { title: "固定客戶回訪", text: "客戶可線上送出預約，後台集中管理服務、地點與可預約時段。", icon: "約" },
 ];
 
 const steps = [
@@ -30,14 +30,14 @@ export default async function HomePage() {
     <main>
       <section className="container hero">
         <div>
-          <p className="eyebrow">按摩預約網站模板</p>
+          <p className="eyebrow">Massage Booking</p>
           <h1>{settings?.homeTitle || "讓客人更容易完成預約"}</h1>
           <p className="lead">
             {settings?.homeSubtitle || "一套適合按摩師、運動按摩工作室與身體放鬆服務使用的線上預約網站。"}
           </p>
           <div className="actions">
             <Link className="button" href="/booking/massage-60">體驗預約流程</Link>
-            <Link className="button secondary" href="/services">查看服務頁</Link>
+            <Link className="button secondary" href="/services">了解服務內容</Link>
           </div>
         </div>
         <div className="hero-card">
@@ -59,12 +59,12 @@ export default async function HomePage() {
 
       <section className="section">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head compact-head">
             <div>
-              <p className="eyebrow">Who it is for</p>
-              <h2>適合想快速上線的按摩服務</h2>
+              <p className="eyebrow">適合對象</p>
+              <h2>讓客人先知道自己適不適合</h2>
             </div>
-            <p>這個模板提供完整網站架構，可替換成你的品牌、服務內容與預約規則。</p>
+            <p>首頁先說清楚服務能解決什麼問題，再引導客人查看服務與預約。</p>
           </div>
           <div className="grid three">
             {audiences.map((item) => (
@@ -82,10 +82,10 @@ export default async function HomePage() {
         <div className="container">
           <div className="section-head">
             <div>
-              <p className="eyebrow">Services</p>
-              <h2>服務卡片可直接替換成你的項目</h2>
+              <p className="eyebrow">服務項目</p>
+              <h2>選擇適合的按摩方式</h2>
             </div>
-            <Link className="button secondary" href="/services">完整服務頁</Link>
+            <Link className="button secondary" href="/services">查看全部服務</Link>
           </div>
           <div className="grid three">
             {services.map((service) => (
@@ -106,9 +106,9 @@ export default async function HomePage() {
       <section className="section">
         <div className="container grid two">
           <div>
-            <p className="eyebrow">Booking flow</p>
+            <p className="eyebrow">預約流程</p>
             <h2>把預約流程變得清楚</h2>
-            <p>模板保留最基本、最容易理解的預約流程。架站時可以依實際營運需求調整欄位、通知方式與後台管理內容。</p>
+            <p>預約不是一次把所有欄位塞在同一頁，而是分段選服務、地點、時間與資料，客人比較不容易填錯。</p>
           </div>
           <div className="grid steps">
             {steps.map((step) => (
@@ -124,7 +124,7 @@ export default async function HomePage() {
       <section className="section">
         <div className="container feature-band">
           <div>
-            <p className="eyebrow">Admin ready</p>
+            <p className="eyebrow">後台管理</p>
             <h2>不是只有前台，也有基本後台</h2>
             <p>服務、地點、可預約時間、預約狀態、Google Calendar 與通知設定，都有基本管理入口。</p>
           </div>
@@ -137,7 +137,7 @@ export default async function HomePage() {
       <section className="section">
         <div className="container feature-band">
           <div>
-            <p className="eyebrow">Ready to book</p>
+            <p className="eyebrow">開始體驗</p>
             <h2>讓客人從了解服務到完成預約</h2>
             <p>首頁、服務、地點、關於我與分段式預約流程都已準備好。安裝後只要換成自己的品牌、服務內容與地點資訊，就能作為正式網站的起點。</p>
           </div>
