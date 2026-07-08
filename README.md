@@ -45,7 +45,7 @@ DEMO_RESET_ENABLED="true"
 DEMO_ADMIN_PASSWORD="set-a-demo-password"
 ```
 
-沙盒模式下，訪客可以新增、修改與刪除 demo 資料；Email、LINE 與 Google Calendar 會寫入 log 或產生 demo event id，不會真的送出或寫入外部服務。`vercel.json` 預設每 6 小時呼叫 `/api/cron/demo-reset`，把 demo 資料恢復成 seed 範例。
+沙盒模式下，訪客可以新增、修改與刪除 demo 資料；Email、LINE 與 Google Calendar 會寫入 log 或產生 demo event id，不會真的送出或寫入外部服務。`vercel.json` 預設每天一次呼叫 `/api/cron/demo-reset`，把 demo 資料恢復成 seed 範例。Vercel Hobby 方案只允許 daily cron；若使用 Pro 方案，可改成每 6 小時或更頻繁。
 
 公開 demo 請務必遵守：
 
@@ -222,7 +222,7 @@ DEMO_RESET_ENABLED="true"
 DEMO_ADMIN_PASSWORD="set-a-demo-password"
 ```
 
-In sandbox mode, visitors can create, update, and delete demo data. Email, LINE, and Google Calendar integrations are mocked by writing logs or creating demo event ids instead of contacting external services. `vercel.json` calls `/api/cron/demo-reset` every 6 hours to restore seed data.
+In sandbox mode, visitors can create, update, and delete demo data. Email, LINE, and Google Calendar integrations are mocked by writing logs or creating demo event ids instead of contacting external services. `vercel.json` calls `/api/cron/demo-reset` once per day to restore seed data. Vercel Hobby only allows daily cron; on a Pro plan, you can change it to every 6 hours or more often.
 
 For public demos:
 
