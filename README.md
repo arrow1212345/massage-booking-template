@@ -31,6 +31,30 @@ npm run dev
 
 後台登入密碼請設定在 `.env.local` 的 `ADMIN_PASSWORD`。
 
+#### 可寫入沙盒示範站
+
+如果你希望公開 demo 可以完整操作後台，請使用「可寫入沙盒模式」。這個模式必須連到獨立 demo 資料庫，不能共用正式站資料庫。
+
+建議 demo 專案設定：
+
+```env
+DEMO_ADMIN_ENABLED="true"
+DEMO_SANDBOX_ENABLED="true"
+DEMO_EXTERNAL_SERVICES_MOCKED="true"
+DEMO_RESET_ENABLED="true"
+DEMO_ADMIN_PASSWORD="set-a-demo-password"
+```
+
+沙盒模式下，訪客可以新增、修改與刪除 demo 資料；Email、LINE 與 Google Calendar 會寫入 log 或產生 demo event id，不會真的送出或寫入外部服務。`vercel.json` 預設每 6 小時呼叫 `/api/cron/demo-reset`，把 demo 資料恢復成 seed 範例。
+
+公開 demo 請務必遵守：
+
+- 使用獨立 demo database，不要和正式網站共用。
+- 不放真實 Resend、LINE、Google Calendar token。
+- 使用 demo 密碼，不要使用正式後台密碼。
+- 在頁面或 README 提醒使用者不要輸入真實個資。
+- 視需要替 demo 專案加上 rate limit 或平台層保護。
+
 #### 示範站後台只讀模式
 
 如果你要架設公開 demo，建議使用「需要 demo 密碼 + 只讀後台」。這讓訪客可以看後台介面，但不能新增、修改、刪除、寄信或連接 Google Calendar。
@@ -97,7 +121,8 @@ AI 應先詢問並確認這些內容：
 - `GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET`、`GOOGLE_REDIRECT_URI`、`CALENDAR_ENCRYPTION_KEY`：Google Calendar 整合
 - `LINE_LOGIN_CHANNEL_ID`、`LINE_LOGIN_CHANNEL_SECRET`、`LINE_LOGIN_STATE_SECRET`、`LINE_MESSAGING_CHANNEL_SECRET`、`LINE_MESSAGING_CHANNEL_ACCESS_TOKEN`：LINE 整合
 - `CRON_SECRET`：排程任務驗證
-- `DEMO_ADMIN_ENABLED`、`DEMO_ADMIN_READ_ONLY`、`DEMO_ADMIN_PASSWORD`：公開示範站才需要，用於 demo 後台只讀展示
+- `DEMO_ADMIN_ENABLED`、`DEMO_ADMIN_READ_ONLY`、`DEMO_ADMIN_PASSWORD`：公開示範站才需要，用於 demo 後台登入或只讀展示
+- `DEMO_SANDBOX_ENABLED`、`DEMO_EXTERNAL_SERVICES_MOCKED`、`DEMO_RESET_ENABLED`：公開可寫入沙盒 demo 才需要
 
 正式金鑰請放在 Vercel Environment Variables 或其他 secret manager，不要提交 `.env` 檔案。
 
@@ -182,6 +207,30 @@ npm run dev
 Open http://localhost:3000.
 
 Set the admin login password in `.env.local` as `ADMIN_PASSWORD`.
+
+#### Writable Sandbox Demo
+
+If you want the public demo to allow full admin operations, use writable sandbox mode. This mode must use a separate demo database and must never share a production database.
+
+Recommended demo project settings:
+
+```env
+DEMO_ADMIN_ENABLED="true"
+DEMO_SANDBOX_ENABLED="true"
+DEMO_EXTERNAL_SERVICES_MOCKED="true"
+DEMO_RESET_ENABLED="true"
+DEMO_ADMIN_PASSWORD="set-a-demo-password"
+```
+
+In sandbox mode, visitors can create, update, and delete demo data. Email, LINE, and Google Calendar integrations are mocked by writing logs or creating demo event ids instead of contacting external services. `vercel.json` calls `/api/cron/demo-reset` every 6 hours to restore seed data.
+
+For public demos:
+
+- Use a separate demo database. Never share production data.
+- Do not configure real Resend, LINE, or Google Calendar tokens.
+- Use a demo password, not the production admin password.
+- Warn visitors not to enter real personal data.
+- Add rate limiting or platform protection when needed.
 
 #### Read-only Demo Admin
 

@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
+import { isDemoSandboxEnabled } from "@/lib/demo";
 
 const adminCookieName = "massage_template_admin";
 const clientCookieName = "massage_template_client";
@@ -30,7 +31,7 @@ export function isDemoAdminEnabled() {
 }
 
 export function isDemoAdminReadOnly() {
-  return isDemoAdminEnabled() && process.env.DEMO_ADMIN_READ_ONLY === "true";
+  return isDemoAdminEnabled() && process.env.DEMO_ADMIN_READ_ONLY === "true" && !isDemoSandboxEnabled();
 }
 
 export async function getAdminRole(): Promise<AdminRole | null> {

@@ -1,4 +1,7 @@
 {
   "buildCommand": "npm run prisma:deploy && npm run prisma:generate && npm run build",
-  "regions": ["hnd1"]
+  "regions": ["hnd1"],
+  "crons": [
+    { "path": "/api/cron/demo-reset", "schedule": "0 */6 * * *" }
+  ]
 }

@@ -319,3 +319,5 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .demo-banner { margin-bottom: 24px; border-color: #cbd8c2; background: #f2f7ed; color: #405236; }
 .disabled-link { opacity: .58; pointer-events: none; cursor: not-allowed; }
 input:disabled, select:disabled, textarea:disabled { opacity: .68; cursor: not-allowed; }
+
+.button.danger { background: #a93b32; }
